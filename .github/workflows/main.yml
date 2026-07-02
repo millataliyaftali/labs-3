@@ -1,41 +1,29 @@
-name: Build and Artifact
+name: Matrix Strategy
 
 on:
-  push:
+  workflow_dispatch:
 
 jobs:
 
-  build:
+  test:
 
     runs-on: ubuntu-latest
 
+    strategy:
+
+      matrix:
+
+        os:
+          - ubuntu-latest
+          - windows-latest
+
+        version:
+          - 18
+          - 20
+
     steps:
 
-      - uses: actions/checkout@v4
-
-      - name: Create build folder
+      - name: Display values
         run: |
-          mkdir build
-          cp index.html build/
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: website-files
-          path: build/
-
-  deploy:
-
-    needs: build
-
-    runs-on: ubuntu-latest
-
-    steps:
-
-      - name: Download artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: website-files
-
-      - name: Show files
-        run: ls -la
+          echo "OS=${{ matrix.os }}"
+          echo "Version=${{ matrix.version }}"
